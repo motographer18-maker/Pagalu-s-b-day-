@@ -178,7 +178,6 @@
             pointer-events: none;
             z-index: 999;
         }
-
     </style>
 </head>
 <body>
@@ -324,3 +323,23 @@
                 const trail = document.createElement('div');
                 trail.innerHTML = '💕';
                 trail.style.position = 'fixed';
+                trail.style.left = e.pageX + 'px';
+                trail.style.top = e.pageY + 'px';
+                trail.style.fontSize = (Math.random() * 15 + 10) + 'px';
+                trail.style.pointerEvents = 'none';
+                trail.style.transition = 'all 0.5s ease-out';
+                document.body.appendChild(trail);
+                
+                setTimeout(() => {
+                    trail.style.opacity = '0';
+                    trail.style.transform = 'scale(0)';
+                }, 50);
+                
+                setTimeout(() => {
+                    trail.remove();
+                }, 500);
+            }
+        });
+    </script>
+</body>
+</html> 
